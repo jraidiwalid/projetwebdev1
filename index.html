@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineStream - Discover Movies</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="bg-dark text-white">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-gradient" href="#">
+                <i class="fas fa-play-circle me-2"></i>CineStream
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#" id="home-btn">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="favorites-btn">Favorites</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="about-btn">About</a>
+                    </li>
+                </ul>
+                <form class="d-flex" id="search-form">
+                    <input class="form-control me-2 search-input" type="search" placeholder="Search movies..."
+                        aria-label="Search" id="search-input">
+                    <button class="btn btn-primary btn-gradient" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Filters Section -->
+    <div class="container mt-5 pt-5 mb-4" id="filters-container">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-3">
+                <select class="form-select bg-dark text-white border-secondary" id="genre-filter">
+                    <option value="">All Genres</option>
+                    <!-- Genres populated by JS -->
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select bg-dark text-white border-secondary" id="sort-filter">
+                    <option value="popularity.desc">Most Popular</option>
+                    <option value="vote_average.desc">Top Rated</option>
+                    <option value="primary_release_date.desc">Newest Releases</option>
+                </select>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <span class="text-muted fw-light">Showing results for: <span id="current-view-label"
+                        class="text-white">Popular Movies</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- About  -->
+    <div class="container mt-5 pt-5 mb-5 d-none" id="about-container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card bg-dark text-white border-secondary shadow-lg">
+                    <div class="card-body p-5">
+                        <h2 class="fw-bold mb-4 text-gradient">About CineStream</h2>
+                        <div class="lead text-light-50">
+                            <p>Welcome to CineStream, My Project for the WEB DEV 1 Subject By Wejdene Said.</p>
+                            <p>This project was built to demonstrate the web development skills I learned this semester.
+                            </p>
+                            <p>This website was built using bootstrap 5 and javascript.</p>
+                            <hr class="border-secondary my-4">
+
+                            <h5 class="fw-bold text-white mb-3 mt-4">Contact</h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-envelope me-2 text-danger"></i> jraidiwalid@gmail.com</li>
+                                <li><i class="fa-brands fa-github me-2 text-danger"></i>jraidiwalid </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Movie Grid -->
+    <div class="container mb-5">
+        <div class="row row-cols-2 row-cols-md-4 row-cols-lg-5 g-4" id="movie-grid">
+            <!-- Movie Cards injected here -->
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Page navigation" class="mt-5">
+            <ul class="pagination justify-content-center" id="pagination">
+                <li class="nav-item">
+                    <button class="nav-link" id="prev-btn">Previous</button>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-link active bg-transparent border-0 text-white" id="page-indicator">Page 1</span>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="next-btn">Next</button>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Movie Details Modal -->
+    <div class="modal fade" id="movieModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content bg-dark text-white glass-modal">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="modal-title">Movie Title</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <img src="" id="modal-poster" class="img-fluid rounded shadow-lg" alt="Poster">
+                        </div>
+                        <div class="col-md-8">
+                            <h2 id="modal-original-title" class="mb-3 fw-bold"></h2>
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="badge bg-warning text-dark me-2"><i class="fas fa-star me-1"></i><span
+                                        id="modal-rating"></span></span>
+                                <span class="badge bg-secondary me-2" id="modal-release-date"></span>
+                                <span class="text-info" id="modal-genres"></span>
+                            </div>
+                            <p id="modal-overview" class="lead text-light-50"></p>
+
+                            <hr class="border-secondary">
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-start mt-4">
+                                <button class="btn btn-danger btn-lg" id="modal-trailer-btn"><i
+                                        class="fab fa-youtube me-2"></i>Watch Trailer</button>
+                                <button class="btn btn-outline-light btn-lg" id="modal-fav-btn"><i
+                                        class="far fa-heart me-2"></i>Add to Favorites</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trailer Modal -->
+    <div class="modal fade" id="trailerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-black">
+                <div class="modal-header border-0 p-2">
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="ratio ratio-16x9">
+                        <iframe id="trailer-iframe" src="" title="YouTube video player" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Config script -->
+    <script src="config.js"></script>
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- App Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>

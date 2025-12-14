@@ -1,0 +1,141 @@
+:root {
+    --primary-color: #e50914;
+    /* Netflix Red-ish */
+    --secondary-color: #141414;
+    /* Dark Background */
+    --text-color: #ffffff;
+    --card-bg: #1f1f1f;
+    --accent-gradient: linear-gradient(45deg, #e50914, #ff6b6b);
+}
+
+body {
+    background-color: var(--secondary-color);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Glassmorphism Navbar */
+.glass-nav {
+    background: rgba(20, 20, 20, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* .text-gradient {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Movie Card */
+.movie-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    position: relative;
+    height: 100%;
+}
+
+.movie-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+
+.card-img-top {
+    height: 350px;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+}
+
+.movie-card:hover .card-img-top {
+    opacity: 0.8;
+}
+
+.card-rating {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #ffc107;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    backdrop-filter: blur(4px);
+}
+
+.card-body {
+    padding: 1rem;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Buttons */
+.btn-gradient {
+    background: var(--accent-gradient);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+.btn-gradient:hover {
+    opacity: 0.9;
+    color: white;
+}
+
+/* Pagination */
+.page-link {
+    background-color: var(--card-bg);
+    border-color: #333;
+    color: white;
+}
+
+/* Modal */
+.glass-modal {
+    background: rgba(31, 31, 31, 0.95);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.text-light-50 {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Favorite Icon on Card */
+.fav-btn-card {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    color: #ccc;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.fav-btn-card:hover {
+    background: white;
+    color: #e50914;
+}
+
+.fav-btn-card.active {
+    color: #e50914;
+}
